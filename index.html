@@ -83,7 +83,7 @@ ol li:first-child{background:var(--torch);color:#2a1200;font-weight:700;font-siz
  <input id="me" maxlength="12" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre">
  <form id="join"><input id="code" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" aria-label="Código de sala"><button id="jb">Entrar a la sala</button></form>
  <div class="two"><button class="go" id="mk">Crear sala</button><button id="loc">Jugar por turnos en un celular</button></div>
- <p id="note" role="status"></p><p class="help">Versión navideña. Sube el volumen.</p></div></section>
+ <p id="note" role="status"></p><p class="help">Versión navideña 2. Toca la pantalla para activar el sonido.</p></div></section>
 <section class="scr" id="lobby" hidden><div><p class="lead" style="margin:0">Código de la sala</p><div class="code" id="lc"></div><img id="qr" alt="Código QR para entrar a la sala" hidden>
  <div id="crew"></div><div class="row" id="dur2"><span>Minutos de partida</span><button data-m="3">3</button><button data-m="5">5</button><button data-m="8">8</button></div>
  <div class="two"><button class="go" id="ls">Empezar</button><button id="share">Compartir enlace</button><button id="lx">Salir</button></div><p id="wait" role="status"></p></div></section>
@@ -417,7 +417,7 @@ try{$('me').value=localStorage.mzme||''}catch(e){}
 $('pause').onclick=pause;
 const muteLabel=()=>$('mute').textContent=muted?'Sonido no':'Sonido sí';muteLabel();
 $('mute').onclick=()=>{muted=!muted;audio();if(master)master.gain.value=muted?0:.8;muteLabel();try{localStorage.mzmute=muted?1:0}catch(e){}};
-addEventListener('pointerdown',()=>audio(),true);
+for(const t of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(t,()=>audio(),true);
 /* música tétrica: órgano en tono menor, latido grave y cajita de música desafinada */
 const CH=[[220,261.6,329.6],[174.6,220,261.6],[146.8,174.6,220],[164.8,207.7,246.9]],MEL=[880,0,1046.5,0,987.8,880,0,830.6,0,880,0,1318.5,1244.5,0,1046.5,0];
 setInterval(()=>{if(!AC||muted||AC.state!='running'||document.hidden)return;const inGame=state=='play',d=60/(84+(inGame?Math.min(level,7)*7:0))/2;if(mNext<AC.currentTime)mNext=AC.currentTime+.05;
